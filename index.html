@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102d50">
+<title>SMART ARCHIVE | Belajar Kearsipan</title>
+<style>
+:root{--navy:#102d50;--blue:#2475c5;--sky:#eaf4ff;--ink:#203047;--muted:#64748b;--gold:#f3bd4f;--white:#fff;--line:#dce5ef}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,#102d50,#1766ad);color:white;padding:24px 18px 30px}
+.top{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;letter-spacing:1px;font-size:14px}.hero{max-width:1050px;margin:28px auto 0}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.1;margin:8px 0}.hero p{max-width:650px;color:#e4efff}.tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff55;border-radius:99px;padding:5px 12px;font-size:12px}
+.wrap{max-width:1050px;margin:20px auto;padding:0 14px}.nav{display:flex;gap:8px;overflow:auto;padding:5px 0 14px}.nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--ink);padding:11px 15px;border-radius:12px;font-weight:700;cursor:pointer}.nav button.active{background:var(--navy);color:white;border-color:var(--navy)}
+main{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(17px,4vw,30px);box-shadow:0 8px 28px #16375a0b;min-height:430px}
+h2{color:var(--navy);margin-top:0}h3{color:#174f87;margin-bottom:6px}.lead{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}.card .emoji{font-size:30px}.pill{display:inline-block;border-radius:99px;padding:4px 10px;background:var(--sky);color:#175b9c;font-size:12px;font-weight:700}
+button.primary,.action{background:var(--blue);color:white;border:0;border-radius:11px;padding:11px 16px;font-weight:700;cursor:pointer}.action.secondary{background:#eaf1f8;color:var(--navy)}button:disabled{opacity:.45;cursor:not-allowed}
+.question{padding:15px;border:1px solid var(--line);border-radius:13px;margin:13px 0}.question label{display:block;padding:7px 4px;cursor:pointer}.feedback{padding:12px;border-radius:10px;margin-top:10px;background:#eef6ff}.doc{background:#f8fbff;border:1px dashed #9db7d3;padding:12px;border-radius:10px;margin:8px 0}
+select,input{padding:10px;border:1px solid #bdcbd9;border-radius:9px;max-width:100%;font:inherit}footer{text-align:center;color:var(--muted);font-size:13px;padding:22px}
+.progress{height:9px;background:#e6edf5;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:#2b8bca;width:0}
+@media(max-width:600px){.top{align-items:flex-start}.hero{margin-top:22px}.nav button{padding:10px 12px}main{min-height:480px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">🏢 SMART ARCHIVE</div><span class="tag">MEDIA PEMBELAJARAN DIGITAL</span></div>
+ <div class="hero"><span class="tag">MANAJEMEN PERKANTORAN DAN LAYANAN BISNIS • KELAS XI</span><h1>Belajar Kearsipan<br>Jadi Lebih Mudah!</h1><p>Jelajahi materi, pecahkan tantangan pengarsipan, dan uji kemampuanmu menjadi staf administrasi yang teliti dan profesional.</p><button class="primary" onclick="show('tujuan')">Mulai belajar →</button></div>
+</header>
+<div class="wrap">
+ <nav class="nav" aria-label="Navigasi pembelajaran">
+  <button class="active" data-page="beranda" onclick="show('beranda')">🏠 Beranda</button>
+  <button data-page="tujuan" onclick="show('tujuan')">🎯 Tujuan</button>
+  <button data-page="materi" onclick="show('materi')">📚 Materi</button>
+  <button data-page="game" onclick="show('game')">🗂️ Game Arsip</button>
+  <button data-page="simulasi" onclick="show('simulasi')">🧑‍💼 Simulasi</button>
+  <button data-page="kuis" onclick="show('kuis')">📝 Kuis</button>
+  <button data-page="refleksi" onclick="show('refleksi')">💡 Refleksi</button>
+ </nav>
+ <main id="content" aria-live="polite"></main>
+ <footer>SMART ARCHIVE • Belajar, berlatih, dan menjadi pengelola arsip yang andal.</footer>
+</div>
+<script>
+const content=document.getElementById('content');
+function show(page){
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ const pages={
+ beranda:`<span class="pill">SELAMAT DATANG</span><h2>Selamat datang di SMART ARCHIVE!</h2><p class="lead">Di dunia kerja, arsip bukan sekadar tumpukan kertas. Arsip adalah sumber informasi yang harus dikelola dengan rapi agar mudah ditemukan kembali.</p><div class="grid"><div class="card"><div class="emoji">📁</div><h3>Pelajari</h3><p>Pahami konsep, fungsi, jenis, dan sistem penyimpanan arsip.</p></div><div class="card"><div class="emoji">🎮</div><h3>Praktikkan</h3><p>Uji ketelitianmu melalui permainan dan simulasi pengarsipan.</p></div><div class="card"><div class="emoji">🏆</div><h3>Evaluasi</h3><p>Kerjakan kuis dan lihat hasil belajarmu secara langsung.</p></div></div><p><b>Pertanyaan pemantik:</b> Apa yang akan terjadi jika sebuah kantor tidak dapat menemukan kembali surat penting saat dibutuhkan?</p><button class="primary" onclick="show('materi')">Jelajahi materi →</button>`,
+ tujuan:`<h2>🎯 Tujuan Pembelajaran</h2><p>Setelah mengikuti pembelajaran, peserta didik diharapkan mampu:</p><ol><li>Menjelaskan pengertian, tujuan, fungsi, dan manfaat kearsipan.</li><li>Mengidentifikasi jenis-jenis arsip berdasarkan bentuk dan kegunaannya.</li><li>Menjelaskan prosedur pengelolaan arsip.</li><li>Membedakan sistem penyimpanan abjad, nomor, kronologis, dan subjek.</li><li>Menentukan sistem penyimpanan yang tepat berdasarkan kasus perkantoran.</li><li>Mempraktikkan penyimpanan dan penemuan kembali arsip secara sistematis.</li></ol><div class="card"><b>Alur belajar</b><p>Pelajari materi → mainkan game → lakukan simulasi → kerjakan kuis → refleksikan hasil belajar.</p></div>`,
+ materi:`<h2>📚 Materi Kearsipan</h2><div class="card"><h3>1. Pengertian kearsipan</h3><p>Kearsipan adalah kegiatan pengelolaan arsip, mulai dari penciptaan atau penerimaan, penggunaan, pemeliharaan, penyimpanan hingga penyusutan sesuai ketentuan.</p></div><div class="card"><h3>2. Tujuan dan fungsi arsip</h3><ul><li>Menjadi sumber informasi dan bukti kegiatan.</li><li>Memudahkan penemuan kembali dokumen.</li><li>Menjaga keamanan dan keutuhan informasi.</li><li>Mendukung kelancaran administrasi dan pengambilan keputusan.</li></ul></div><div class="card"><h3>3. Jenis arsip</h3><ul><li><b>Arsip tekstual:</b> surat, laporan, kuitansi.</li><li><b>Arsip elektronik:</b> email, dokumen PDF, spreadsheet.</li><li><b>Arsip visual:</b> foto, gambar, poster.</li><li><b>Arsip audio-visual:</b> rekaman suara dan video.</li></ul></div><div class="card"><h3>4. Peralatan dan perlengkapan</h3><p>Peralatan: filing cabinet, rak arsip, lemari arsip, scanner. Perlengkapan: map, folder, guide/sekat, label, ordner, dan kartu indeks.</p></div><div class="card"><h3>5. Prosedur pengelolaan arsip</h3><ol><li>Menerima atau menciptakan dokumen.</li><li>Memeriksa dan mencatat dokumen.</li><li>Mengindeks atau menentukan kata tangkap.</li><li>Memberi kode dan mengelompokkan.</li><li>Menyimpan pada tempat yang sesuai.</li><li>Memelihara dan mengamankan arsip.</li><li>Melakukan penyusutan sesuai jadwal retensi dan aturan yang berlaku.</li></ol></div><div class="card"><h3>6. Sistem penyimpanan arsip</h3><p><b>Abjad:</b> berdasarkan nama orang/organisasi. <b>Nomor:</b> berdasarkan kode angka. <b>Kronologis:</b> berdasarkan tanggal/waktu. <b>Subjek:</b> berdasarkan pokok masalah.</p></div>`,
+ game:`<h2>🗂️ Game: Pasangkan Dokumen dengan Sistemnya</h2><p class="lead">Pilih sistem penyimpanan yang paling tepat untuk setiap dokumen. Cek jawabanmu setelah selesai.</p><div id="gameitems"></div><button class="primary" onclick="checkGame()">Periksa jawaban</button><div id="gameout"></div>`,
+ simulasi:`<h2>🧑‍💼 Simulasi: Kamu Petugas Arsip!</h2><p>PT Maju Bersama menerima beberapa dokumen. Tentukan sistem penyimpanan yang sesuai untuk membantu kantor menemukan dokumen dengan cepat.</p><div class="doc">📄 Surat lamaran kerja atas nama <b>Andi Saputra</b></div><div class="doc">🧾 Faktur pembelian dengan nomor <b>INV-025</b></div><div class="doc">📬 Surat masuk tanggal <b>12 Desember 2026</b></div><div class="doc">📊 Laporan <b>Keuangan</b> perusahaan</div><div id="simitems"></div><button class="primary" onclick="checkSim()">Selesaikan simulasi</button><div id="simout"></div>`,
+ kuis:`<h2>📝 Kuis Kearsipan</h2><p class="lead">Pilih satu jawaban paling tepat pada setiap soal. Nilai akan dihitung otomatis.</p><div id="quizitems"></div><button class="primary" onclick="gradeQuiz()">Lihat nilai saya</button><div id="quizout"></div>`,
+ refleksi:`<h2>💡 Refleksi Pembelajaran</h2><p>Jawablah pertanyaan berikut berdasarkan pengalaman belajarmu.</p><label for="ref1"><b>1. Hal baru apa yang kamu pelajari hari ini?</b></label><p><textarea id="ref1" rows="3" style="width:100%;padding:10px;border:1px solid #bdcbd9;border-radius:9px" placeholder="Tuliskan jawabanmu..."></textarea></p><label for="ref2"><b>2. Sistem penyimpanan arsip mana yang paling mudah kamu pahami? Mengapa?</b></label><p><textarea id="ref2" rows="3" style="width:100%;padding:10px;border:1px solid #bdcbd9;border-radius:9px" placeholder="Tuliskan jawabanmu..."></textarea></p><button class="primary" onclick="saveReflection()">Simpan refleksi</button><div id="refout"></div>`
+ };
+ content.innerHTML=pages[page]||pages.beranda;
+ if(page==='game') initGame(); if(page==='simulasi')initSim();if(page==='kuis')initQuiz();
+}
+const gameData=[['Surat atas nama Budi','Abjad'],['Berkas dengan kode 0078','Nomor'],['Surat diterima 5 Mei 2026','Kronologis'],['Dokumen tentang kepegawaian','Subjek']];
+function makeSelect(id){return `<select id="${id}"><option value="">-- Pilih sistem --</option><option>Abjad</option><option>Nomor</option><option>Kronologis</option><option>Subjek</option></select>`}
+function initGame(){document.getElementById('gameitems').innerHTML=gameData.map((x,i)=>`<div class="question"><b>${i+1}. ${x[0]}</b><br>${makeSelect('g'+i)}</div>`).join('')}
+function checkGame(){let n=0;gameData.forEach((x,i)=>{if(document.getElementById('g'+i).value===x[1])n++});document.getElementById('gameout').innerHTML=`<div class="feedback"><b>Skor permainan: ${n}/${gameData.length}</b><br>${n===4?'Hebat! Semua pasangan tepat.':'Bagus sudah mencoba. Pelajari kembali pasangan yang belum tepat.'}</div>`}
+const simData=[['Surat lamaran Andi','Abjad'],['Faktur INV-025','Nomor'],['Surat masuk 12 Desember 2026','Kronologis'],['Laporan keuangan','Subjek']];
+function initSim(){document.getElementById('simitems').innerHTML=simData.map((x,i)=>`<div class="question"><b>${x[0]}</b><br>${makeSelect('s'+i)}</div>`).join('')}
+function checkSim(){let n=0;simData.forEach((x,i)=>{if(document.getElementById('s'+i).value===x[1])n++});document.getElementById('simout').innerHTML=`<div class="feedback"><b>Hasil simulasi: ${n}/4 benar.</b><br>${n===4?'Tugas selesai dengan sangat baik!':'Periksa kembali pilihanmu dan coba lagi.'}</div>`}
+const questions=[
+['Kegiatan pengelolaan arsip dari penciptaan hingga penyusutan disebut ...',['Kearsipan','Penggandaan','Komunikasi','Pelayanan','Periklanan'],0,'Kearsipan mencakup rangkaian pengelolaan arsip sepanjang siklusnya.'],
+['Sistem penyimpanan berdasarkan nama orang atau organisasi adalah ...',['Nomor','Abjad','Subjek','Kronologis','Wilayah'],1,'Sistem abjad menggunakan urutan huruf nama sebagai dasar penyimpanan.'],
+['Dokumen dengan kode 00125 paling tepat disimpan menggunakan sistem ...',['Subjek','Tanggal','Nomor','Abjad','Wilayah'],2,'Sistem nomor menggunakan angka atau kode angka sebagai identitas penyimpanan.'],
+['Surat masuk dikelompokkan menurut tanggal penerimaan menggunakan sistem ...',['Abjad','Subjek','Nomor','Kronologis','Wilayah'],3,'Sistem kronologis mengurutkan arsip berdasarkan waktu atau tanggal.'],
+['Laporan keuangan dan dokumen kepegawaian dipisahkan menurut isi masalah menggunakan sistem ...',['Nomor','Subjek','Abjad','Kronologis','Wilayah'],1,'Sistem subjek mengelompokkan dokumen berdasarkan pokok persoalan.'],
+['Alat untuk menyimpan folder arsip secara vertikal dalam laci adalah ...',['Stapler','Filing cabinet','Kalkulator','Proyektor','Telepon'],1,'Filing cabinet merupakan lemari/laci khusus penyimpanan arsip.'],
+['Kegiatan menentukan kata tangkap dari dokumen sebelum disimpan disebut ...',['Indeksasi','Pemusnahan','Penggandaan','Distribusi','Penjilidan'],0,'Indeksasi menentukan kata atau tanda tangkap agar arsip mudah ditemukan.'],
+['Tujuan utama penataan arsip yang baik adalah ...',['Menambah tumpukan','Memperindah ruangan saja','Memudahkan penemuan kembali','Mengurangi pegawai','Mengganti semua dokumen'],2,'Arsip ditata agar informasi dapat ditemukan kembali secara cepat dan tepat.'],
+['Ketika arsip dipinjam, tindakan yang tepat adalah ...',['Membiarkan tanpa catatan','Mencatat peminjaman','Mengubah isi arsip','Membuang map','Memindahkan tanpa izin'],1,'Peminjaman perlu dicatat agar keberadaan dan tanggung jawab arsip terpantau.'],
+['Sebelum arsip disusutkan, organisasi perlu memperhatikan ...',['Warna map','Ukuran meja','Jadwal retensi arsip dan aturan','Jumlah printer','Nama petugas piket'],2,'Penyusutan dilakukan berdasarkan ketentuan dan jadwal retensi arsip.']
+];
+function initQuiz(){document.getElementById('quizitems').innerHTML=questions.map((q,i)=>`<div class="question"><b>${i+1}. ${q[0]}</b>${q[1].map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${a}</label>`).join('')}<div id="ex${i}"></div></div>`).join('')}
+function gradeQuiz(){let score=0,answered=0;questions.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i}]:checked`);let box=document.getElementById('ex'+i);if(v){answered++;if(+v.value===q[2])score++;box.innerHTML=`<div class="feedback">${+v.value===q[2]?'✓ Benar.':'✗ Belum tepat.'} ${q[3]}</div>`}else{box.innerHTML='<div class="feedback">Belum dijawab.</div>'}});let val=Math.round(score/questions.length*100);document.getElementById('quizout').innerHTML=`<div class="card"><h2>Nilai kamu: ${val}</h2><p>Jawaban benar ${score} dari ${questions.length} soal. Soal dijawab: ${answered}.</p><div class="progress"><span style="width:${val}%"></span></div><p>${val>=80?'Luar biasa! Kamu sudah menguasai materi dengan baik.':val>=60?'Cukup baik. Pelajari kembali materi yang belum dikuasai.':'Tetap semangat. Baca kembali materi lalu coba lagi.'}</p><button class="action secondary" onclick="show('kuis')">Ulangi kuis</button></div>`}
+function saveReflection(){let a=document.getElementById('ref1').value.trim(),b=document.getElementById('ref2').value.trim();if(!a||!b){document.getElementById('refout').innerHTML='<div class="feedback">Lengkapi kedua refleksi terlebih dahulu.</div>';return}try{localStorage.setItem('smartArchiveReflection',JSON.stringify({a,b}))}catch(e){}document.getElementById('refout').innerHTML='<div class="feedback">Terima kasih! Refleksimu tersimpan pada perangkat ini selama data browser tidak dihapus.</div>'}
+show('beranda');
+</script>
+</body>
+</html>
